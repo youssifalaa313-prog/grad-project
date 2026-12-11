@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ICU Patient Monitoring Center</title>
+
 <style>
 :root {
   --red:#c62835;
@@ -16,7 +17,9 @@
   --border:#e8e9ed;
   --green:#218653;
 }
+
 * { box-sizing:border-box; }
+
 body {
   margin:0;
   min-height:100vh;
@@ -24,6 +27,7 @@ body {
   color:var(--text);
   font-family:Arial,Helvetica,sans-serif;
 }
+
 button,input { font:inherit; }
 button { cursor:pointer; }
 .hidden { display:none!important; }
@@ -36,6 +40,7 @@ button { cursor:pointer; }
   padding:24px;
   background:radial-gradient(circle at top right,#ffe0e3,transparent 35%),var(--bg);
 }
+
 .login-card {
   width:100%;
   max-width:420px;
@@ -45,6 +50,7 @@ button { cursor:pointer; }
   background:#fff;
   box-shadow:0 8px 28px #191e2d12;
 }
+
 .brand-mark,.header-icon {
   display:flex;
   align-items:center;
@@ -53,100 +59,465 @@ button { cursor:pointer; }
   color:var(--red);
   font-weight:800;
 }
+
 .brand-mark {
-  width:60px;height:60px;border-radius:17px;
-  font-size:30px;margin-bottom:22px;
+  width:60px;
+  height:60px;
+  border-radius:17px;
+  font-size:30px;
+  margin-bottom:22px;
 }
+
 h1 { letter-spacing:-.7px; }
 .login-card h1 { margin:0 0 8px;font-size:28px; }
-.subtitle { color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:26px; }
+
+.subtitle {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:26px;
+}
+
 .field { margin-bottom:17px; }
-.field label { display:block;font-size:13px;font-weight:bold;margin-bottom:8px; }
+
+.field label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
 .field input {
-  width:100%;padding:13px;border:1px solid var(--border);
-  border-radius:10px;outline:none;
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  outline:none;
 }
+
 .field input:focus { border-color:var(--red); }
-.password-wrap { display:flex;gap:8px; }
-.password-wrap input { flex:1;min-width:0; }
+
+.password-wrap {
+  display:flex;
+  gap:8px;
+}
+
+.password-wrap input {
+  flex:1;
+  min-width:0;
+}
+
 .show-password,.secondary-button {
-  padding:10px 13px;border:1px solid var(--border);
-  border-radius:9px;background:white;color:var(--text);
+  padding:10px 13px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:white;
+  color:var(--text);
 }
+
 .primary-button {
-  width:100%;padding:14px;border:0;border-radius:10px;
-  background:var(--red);color:white;font-weight:bold;
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:10px;
+  background:var(--red);
+  color:white;
+  font-weight:bold;
 }
+
 .primary-button:hover { background:var(--red-dark); }
-.message { font-size:13px;line-height:1.5; }
+
+.message {
+  font-size:13px;
+  line-height:1.5;
+}
+
 .error-message { color:var(--red); }
-.login-footer { border-top:1px solid var(--border);padding-top:17px;margin-top:23px;text-align:center;color:var(--muted);font-size:12px; }
+
+.login-footer {
+  border-top:1px solid var(--border);
+  padding-top:17px;
+  margin-top:23px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
 
 .app-header {
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:17px 5%;background:white;border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:17px 5%;
+  background:white;
+  border-bottom:1px solid var(--border);
 }
-.header-brand,.header-actions { display:flex;align-items:center;gap:12px; }
-.header-icon { width:43px;height:43px;border-radius:12px;font-size:23px; }
-.header-brand h2 { margin:0;font-size:16px; }
-.header-brand p { margin:4px 0 0;color:var(--muted);font-size:12px; }
-.connection-label { display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted); }
-.connection-dot { width:8px;height:8px;border-radius:50%;background:var(--green); }
+
+.header-brand,.header-actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.header-icon {
+  width:43px;
+  height:43px;
+  border-radius:12px;
+  font-size:23px;
+}
+
+.header-brand h2 {
+  margin:0;
+  font-size:16px;
+}
+
+.header-brand p {
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.connection-label {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.connection-dot {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+}
+
 .connection-dot.offline { background:var(--red); }
 
-.main-content { width:min(1120px,92%);margin:auto;padding:34px 0 55px; }
-.eyebrow { color:var(--red);font-size:11px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:9px; }
-.page-heading { margin-bottom:25px; }
-.page-heading h1 { margin:0 0 9px;font-size:clamp(26px,4vw,34px); }
-.page-heading p { margin:0;color:var(--muted);font-size:14px;line-height:1.6; }
-.room-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,330px));gap:20px; }
-.room-card {
-  padding:24px;border:1px solid var(--border);border-radius:17px;
-  background:white;box-shadow:0 8px 28px #191e2d0b;cursor:pointer;
+.main-content {
+  width:min(1120px,92%);
+  margin:auto;
+  padding:34px 0 55px;
 }
-.room-card:hover { border-color:#efadb2; }
-.room-top { display:flex;justify-content:space-between;align-items:center;margin-bottom:22px; }
-.room-icon { display:flex;width:50px;height:50px;align-items:center;justify-content:center;border-radius:14px;background:var(--red-light);color:var(--red);font-size:25px; }
-.room-tag { padding:7px 10px;border-radius:20px;background:#edf8f0;color:var(--green);font-size:11px;font-weight:bold; }
-.room-card h3 { margin:0 0 8px;font-size:22px; }
-.room-card p { color:var(--muted);font-size:13px; }
-.room-bottom { border-top:1px solid var(--border);padding-top:16px;margin-top:23px;color:var(--red);font-size:13px;font-weight:bold; }
 
-.back-button { border:0;background:none;color:var(--muted);font-weight:bold;margin-bottom:22px;padding:0; }
+.eyebrow {
+  color:var(--red);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  margin-bottom:9px;
+}
+
+.page-heading { margin-bottom:25px; }
+
+.page-heading h1 {
+  margin:0 0 9px;
+  font-size:clamp(26px,4vw,34px);
+}
+
+.page-heading p {
+  margin:0;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+}
+
+.room-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,330px));
+  gap:20px;
+}
+
+.room-card {
+  padding:24px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  background:white;
+  box-shadow:0 8px 28px #191e2d0b;
+  cursor:pointer;
+}
+
+.room-card:hover { border-color:#efadb2; }
+
+.room-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+}
+
+.room-icon {
+  display:flex;
+  width:50px;
+  height:50px;
+  align-items:center;
+  justify-content:center;
+  border-radius:14px;
+  background:var(--red-light);
+  color:var(--red);
+  font-size:25px;
+}
+
+.room-tag {
+  padding:7px 10px;
+  border-radius:20px;
+  background:#edf8f0;
+  color:var(--green);
+  font-size:11px;
+  font-weight:bold;
+}
+
+.room-card h3 { margin:0 0 8px;font-size:22px; }
+
+.room-card p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.room-bottom {
+  border-top:1px solid var(--border);
+  padding-top:16px;
+  margin-top:23px;
+  color:var(--red);
+  font-size:13px;
+  font-weight:bold;
+}
+
+.back-button {
+  border:0;
+  background:none;
+  color:var(--muted);
+  font-weight:bold;
+  margin-bottom:22px;
+  padding:0;
+}
+
 .patient-banner {
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
-  padding:25px;border:1px solid #f3d7d9;border-radius:17px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:25px;
+  border:1px solid #f3d7d9;
+  border-radius:17px;
   background:linear-gradient(115deg,#fff 35%,#fff0f1);
 }
-.patient-banner h1 { margin:0 0 8px;font-size:clamp(24px,4vw,30px); }
-.patient-banner p { margin:0;color:var(--muted);font-size:13px; }
-.patient-symbol { display:flex;align-items:center;justify-content:center;width:65px;height:65px;flex-shrink:0;border-radius:18px;background:white;color:var(--red);font-size:35px; }
-.patient-status { display:inline-flex;gap:8px;margin-top:14px;padding:8px 11px;border-radius:8px;background:#f0f1f3;color:#626b78;font-size:12px;font-weight:bold; }
+
+.patient-banner h1 {
+  margin:0 0 8px;
+  font-size:clamp(24px,4vw,30px);
+}
+
+.patient-banner p {
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.patient-symbol {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:65px;
+  height:65px;
+  flex-shrink:0;
+  border-radius:18px;
+  background:white;
+  color:var(--red);
+  font-size:35px;
+}
+
+.patient-status {
+  display:inline-flex;
+  gap:8px;
+  margin-top:14px;
+  padding:8px 11px;
+  border-radius:8px;
+  background:#f0f1f3;
+  color:#626b78;
+  font-size:12px;
+  font-weight:bold;
+}
+
 .patient-status.normal { background:#eaf7ef;color:var(--green); }
 .patient-status.warning { background:#fff4e5;color:#a65f00; }
 .patient-status.critical { background:#fff0f1;color:var(--red); }
 
-.section-heading { display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 16px; }
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:30px 0 16px;
+}
+
 .section-heading h2 { margin:0;font-size:19px; }
-.section-heading span { color:var(--muted);font-size:12px; }
-.vitals-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px; }
-.metric-card { min-width:0;padding:21px;border:1px solid var(--border);border-radius:15px;background:white; }
-.metric-top { display:flex;align-items:center;gap:11px;margin-bottom:20px; }
-.metric-icon { display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex-shrink:0;border-radius:12px;background:var(--red-light);color:var(--red);font-size:20px; }
-.metric-label { color:var(--muted);font-size:12px;line-height:1.4; }
-.metric-value-row { display:flex;align-items:baseline;gap:7px;flex-wrap:wrap; }
-.metric-value { overflow-wrap:anywhere;font-size:clamp(25px,3vw,34px);font-weight:800;letter-spacing:-1px; }
-.metric-unit { color:var(--muted);font-size:12px; }
-.metric-note { margin-top:11px;color:var(--muted);font-size:11px;line-height:1.5; }
-.status-metric .metric-value { font-size:clamp(17px,2vw,23px);letter-spacing:-.3px; }
-.last-updated { margin-top:24px;padding:15px 17px;border:1px solid var(--border);border-radius:12px;background:white;color:var(--muted);font-size:12px;line-height:1.7; }
+
+.section-heading span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.vitals-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+
+.metric-card {
+  min-width:0;
+  padding:21px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:white;
+}
+
+.metric-top {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin-bottom:20px;
+}
+
+.metric-icon {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:40px;
+  height:40px;
+  flex-shrink:0;
+  border-radius:12px;
+  background:var(--red-light);
+  color:var(--red);
+  font-size:20px;
+}
+
+.metric-label {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.4;
+}
+
+.metric-value-row {
+  display:flex;
+  align-items:baseline;
+  gap:7px;
+  flex-wrap:wrap;
+}
+
+.metric-value {
+  overflow-wrap:anywhere;
+  font-size:clamp(25px,3vw,34px);
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.metric-unit {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.metric-note {
+  margin-top:11px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+}
+
+.status-metric .metric-value {
+  font-size:clamp(17px,2vw,23px);
+  letter-spacing:-.3px;
+}
+
+/* SIM800L STATUS DESIGN */
+.sim-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+
+.sim-card {
+  min-width:0;
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:white;
+}
+
+.sim-card-label {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:10px;
+}
+
+.sim-card-value {
+  font-size:18px;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+
+.sim-card-note {
+  margin-top:8px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+}
+
+.sim-state {
+  display:inline-block;
+  padding:6px 9px;
+  border-radius:20px;
+  background:#f0f1f3;
+  color:#626b78;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.sim-state.good {
+  background:#eaf7ef;
+  color:var(--green);
+}
+
+.sim-state.bad {
+  background:#fff0f1;
+  color:var(--red);
+}
+
+.sim-state.warn {
+  background:#fff4e5;
+  color:#a65f00;
+}
+
+.last-updated {
+  margin-top:24px;
+  padding:15px 17px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:white;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
 .last-updated strong { color:var(--text); }
-.app-footer { padding:20px;border-top:1px solid var(--border);background:white;color:var(--muted);font-size:11px;text-align:center; }
+
+.app-footer {
+  padding:20px;
+  border-top:1px solid var(--border);
+  background:white;
+  color:var(--muted);
+  font-size:11px;
+  text-align:center;
+}
 
 @media(max-width:760px) {
-  .vitals-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .vitals-grid,.sim-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
   .metric-card { padding:16px; }
 }
+
 @media(max-width:520px) {
   .login-card { padding:27px 22px; }
   .app-header { padding:14px 4%; }
@@ -154,7 +525,7 @@ h1 { letter-spacing:-.7px; }
   .header-brand p,.connection-label { font-size:11px; }
   .connection-label { display:none; }
   .main-content { padding-top:26px; }
-  .metric-card { padding:13px; }
+  .metric-card,.sim-card { padding:13px; }
   .metric-top { gap:8px;align-items:flex-start; }
   .metric-icon { width:33px;height:33px;font-size:17px; }
   .metric-label { font-size:11px; }
@@ -162,39 +533,58 @@ h1 { letter-spacing:-.7px; }
 }
 </style>
 </head>
+
 <body>
 
+<!-- LOGIN PAGE -->
 <section id="loginPage" class="login-page">
   <div class="login-card">
     <div class="brand-mark">+</div>
     <h1>Welcome back</h1>
-    <p class="subtitle">ICU Patient Monitoring Center<br>Sign in to access patient monitoring.</p>
+    <p class="subtitle">
+      ICU Patient Monitoring Center<br>
+      Sign in to access patient monitoring.
+    </p>
 
     <form id="loginForm">
       <div class="field">
         <label for="username">Username</label>
         <input id="username" autocomplete="username" required>
       </div>
+
       <div class="field">
         <label for="password">Password</label>
         <div class="password-wrap">
-          <input id="password" type="password" autocomplete="current-password" required>
-          <button class="show-password" id="togglePassword" type="button">Show</button>
+          <input id="password" type="password"
+                 autocomplete="current-password" required>
+          <button class="show-password" id="togglePassword"
+                  type="button">Show</button>
         </div>
       </div>
-      <button class="primary-button" id="loginButton" type="submit">Sign In</button>
+
+      <button class="primary-button" id="loginButton" type="submit">
+        Sign In
+      </button>
+
       <p id="loginMessage" class="message" role="status"></p>
     </form>
+
     <div class="login-footer">Authorized personnel only</div>
   </div>
 </section>
 
+<!-- MAIN APPLICATION -->
 <div id="appPage" class="hidden">
+
   <header class="app-header">
     <div class="header-brand">
       <div class="header-icon">+</div>
-      <div><h2>ICU Monitoring Center</h2><p>Patient Monitoring System</p></div>
+      <div>
+        <h2>ICU Monitoring Center</h2>
+        <p>Patient Monitoring System</p>
+      </div>
     </div>
+
     <div class="header-actions">
       <div class="connection-label">
         <span id="connectionDot" class="connection-dot offline"></span>
@@ -205,77 +595,189 @@ h1 { letter-spacing:-.7px; }
   </header>
 
   <main class="main-content">
+
+    <!-- ROOMS PAGE -->
     <section id="roomsPage">
       <div class="page-heading">
         <div class="eyebrow">Monitoring overview</div>
         <h1>Patient Rooms</h1>
         <p>Select a room to view the patient's latest readings.</p>
       </div>
-      <div id="roomsContainer" class="room-grid">Loading Room 207...</div>
+
+      <div id="roomsContainer" class="room-grid">
+        Loading Room 207...
+      </div>
     </section>
 
+    <!-- PATIENT PAGE -->
     <section id="patientPage" class="hidden">
-      <button id="backButton" class="back-button">← Back to rooms</button>
+
+      <button id="backButton" class="back-button">
+        ← Back to rooms
+      </button>
 
       <div class="patient-banner">
         <div>
           <div class="eyebrow">Patient overview</div>
           <h1>Room 207</h1>
           <p id="patientName">Patient monitoring dashboard</p>
+
           <div id="patientStatus" class="patient-status">
-            <span>●</span><span id="patientStatusText">Awaiting data</span>
+            <span>●</span>
+            <span id="patientStatusText">Awaiting data</span>
           </div>
         </div>
+
         <div class="patient-symbol">+</div>
       </div>
 
-      <div class="section-heading"><h2>Patient Vitals</h2><span>Live updates</span></div>
+      <!-- PATIENT VITALS -->
+      <div class="section-heading">
+        <h2>Patient Vitals</h2>
+        <span>Live updates</span>
+      </div>
 
       <div class="vitals-grid">
+
         <article class="metric-card">
-          <div class="metric-top"><div class="metric-icon">♥</div><div class="metric-label">Heart Rate</div></div>
-          <div class="metric-value-row"><span id="heartRate" class="metric-value">—</span><span class="metric-unit">BPM</span></div>
+          <div class="metric-top">
+            <div class="metric-icon">♥</div>
+            <div class="metric-label">Heart Rate</div>
+          </div>
+          <div class="metric-value-row">
+            <span id="heartRate" class="metric-value">—</span>
+            <span class="metric-unit">BPM</span>
+          </div>
           <div class="metric-note">Beats per minute</div>
         </article>
 
         <article class="metric-card">
-          <div class="metric-top"><div class="metric-icon">◉</div><div class="metric-label">Blood Oxygen</div></div>
-          <div class="metric-value-row"><span id="spo2" class="metric-value">—</span><span class="metric-unit">%</span></div>
+          <div class="metric-top">
+            <div class="metric-icon">◉</div>
+            <div class="metric-label">Blood Oxygen</div>
+          </div>
+          <div class="metric-value-row">
+            <span id="spo2" class="metric-value">—</span>
+            <span class="metric-unit">%</span>
+          </div>
           <div class="metric-note">SpO₂ oxygen saturation</div>
         </article>
 
         <article class="metric-card">
-          <div class="metric-top"><div class="metric-icon">♨</div><div class="metric-label">Body Temperature</div></div>
-          <div class="metric-value-row"><span id="bodyTemp" class="metric-value">—</span><span class="metric-unit">°C</span></div>
+          <div class="metric-top">
+            <div class="metric-icon">♨</div>
+            <div class="metric-label">Body Temperature</div>
+          </div>
+          <div class="metric-value-row">
+            <span id="bodyTemp" class="metric-value">—</span>
+            <span class="metric-unit">°C</span>
+          </div>
           <div class="metric-note">Measured body temperature</div>
         </article>
 
         <article class="metric-card status-metric">
-          <div class="metric-top"><div class="metric-icon">⌁</div><div class="metric-label">ECG Status</div></div>
-          <div class="metric-value-row"><span id="ecgStatus" class="metric-value">Awaiting data</span></div>
-          <div class="metric-note">Rhythm classification from the data source</div>
+          <div class="metric-top">
+            <div class="metric-icon">⌁</div>
+            <div class="metric-label">ECG Status</div>
+          </div>
+          <div class="metric-value-row">
+            <span id="ecgStatus" class="metric-value">Awaiting data</span>
+          </div>
+          <div class="metric-note">
+            Rhythm classification from the data source
+          </div>
         </article>
 
         <article class="metric-card status-metric">
-          <div class="metric-top"><div class="metric-icon">↔</div><div class="metric-label">Motion</div></div>
-          <div class="metric-value-row"><span id="motionStatus" class="metric-value">Awaiting data</span></div>
+          <div class="metric-top">
+            <div class="metric-icon">↔</div>
+            <div class="metric-label">Motion</div>
+          </div>
+          <div class="metric-value-row">
+            <span id="motionStatus" class="metric-value">Awaiting data</span>
+          </div>
           <div class="metric-note">Camera movement detection</div>
         </article>
 
         <article class="metric-card">
-          <div class="metric-top"><div class="metric-icon">♧</div><div class="metric-label">Water Level</div></div>
-          <div class="metric-value-row"><span id="waterLevel" class="metric-value">—</span><span class="metric-unit">%</span></div>
+          <div class="metric-top">
+            <div class="metric-icon">♧</div>
+            <div class="metric-label">Water Level</div>
+          </div>
+          <div class="metric-value-row">
+            <span id="waterLevel" class="metric-value">—</span>
+            <span class="metric-unit">%</span>
+          </div>
           <div class="metric-note">Water sensor reading</div>
         </article>
+
       </div>
 
+      <!-- SIM800L STATUS -->
+      <div class="section-heading">
+        <h2>GSM / SIM800L Status</h2>
+        <span>Live communication status</span>
+      </div>
+
+      <div class="sim-grid">
+
+        <article class="sim-card">
+          <div class="sim-card-label">SIM800L Module</div>
+          <div id="simModuleStatus" class="sim-state">Unknown</div>
+          <div class="sim-card-note">
+            Module response to AT commands
+          </div>
+        </article>
+
+        <article class="sim-card">
+          <div class="sim-card-label">SIM Card</div>
+          <div id="simCardStatus" class="sim-state">Unknown</div>
+          <div class="sim-card-note">SIM presence / readiness</div>
+        </article>
+
+        <article class="sim-card">
+          <div class="sim-card-label">Network Registration</div>
+          <div id="simNetworkStatus" class="sim-state">Unknown</div>
+          <div class="sim-card-note">GSM network registration</div>
+        </article>
+
+        <article class="sim-card">
+          <div class="sim-card-label">Signal Strength</div>
+          <div id="simSignalStrength" class="sim-card-value">—</div>
+          <div class="sim-card-note">SIM800L CSQ value (0–31)</div>
+        </article>
+
+        <article class="sim-card">
+          <div class="sim-card-label">SMS Status</div>
+          <div id="simSmsStatus" class="sim-state">Unknown</div>
+          <div class="sim-card-note">
+            Latest SMS sending result reported by ESP32
+          </div>
+        </article>
+
+        <article class="sim-card">
+          <div class="sim-card-label">SIM Status Update</div>
+          <div id="simLastUpdated" class="sim-card-value">Waiting</div>
+          <div class="sim-card-note">Time of latest SIM status report</div>
+        </article>
+
+      </div>
+
+      <!-- LAST UPDATE -->
       <div class="last-updated">
-        <strong>Last update:</strong> <span id="lastUpdated">Waiting for data...</span><br>
+        <strong>Last update:</strong>
+        <span id="lastUpdated">Waiting for data...</span>
+        <br>
         <span id="dataMessage">Waiting for the server.</span>
       </div>
+
     </section>
   </main>
-  <footer class="app-footer">ICU Patient Monitoring Center · Room 207</footer>
+
+  <footer class="app-footer">
+    ICU Patient Monitoring Center · Room 207
+  </footer>
+
 </div>
 
 <script>
@@ -286,14 +788,17 @@ let eventSource = null;
 let fallbackTimer = null;
 let requestInProgress = false;
 
+// PASSWORD VISIBILITY
 $('togglePassword').addEventListener('click', () => {
   const show = $('password').type === 'password';
   $('password').type = show ? 'text' : 'password';
   $('togglePassword').textContent = show ? 'Hide' : 'Show';
 });
 
+// LOGIN
 $('loginForm').addEventListener('submit', async event => {
   event.preventDefault();
+
   $('loginButton').disabled = true;
   $('loginButton').textContent = 'Signing in...';
   $('loginMessage').textContent = '';
@@ -311,57 +816,79 @@ $('loginForm').addEventListener('submit', async event => {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      $('loginMessage').textContent = 'Incorrect username or password.';
-      $('loginMessage').className = 'message error-message';
+      $('loginMessage').textContent =
+        'Incorrect username or password.';
+      $('loginMessage').className =
+        'message error-message';
       return;
     }
 
     $('loginPage').classList.add('hidden');
     $('appPage').classList.remove('hidden');
+
     $('loginForm').reset();
+
     await loadRooms();
+
   } catch (error) {
-    $('loginMessage').textContent = 'Unable to connect to the server.';
-    $('loginMessage').className = 'message error-message';
+    $('loginMessage').textContent =
+      'Unable to connect to the server.';
+    $('loginMessage').className =
+      'message error-message';
+
   } finally {
     $('loginButton').disabled = false;
     $('loginButton').textContent = 'Sign In';
   }
 });
 
+// LOGOUT
 $('logoutButton').addEventListener('click', () => {
   stopLiveUpdates();
   currentRoom = null;
+
   $('appPage').classList.add('hidden');
   $('loginPage').classList.remove('hidden');
   $('loginMessage').textContent = '';
 });
 
+// BACK BUTTON
 $('backButton').addEventListener('click', () => {
   stopLiveUpdates();
   currentRoom = null;
+
   $('patientPage').classList.add('hidden');
   $('roomsPage').classList.remove('hidden');
 });
 
+// LOAD ROOMS
 async function loadRooms() {
   const container = $('roomsContainer');
   container.textContent = 'Loading Room 207...';
 
   try {
-    const response = await fetch('/rooms', { cache: 'no-store' });
-    if (!response.ok) throw new Error('Room request failed');
+    const response = await fetch('/rooms', {
+      cache: 'no-store'
+    });
+
+    if (!response.ok) {
+      throw new Error('Room request failed');
+    }
 
     const rooms = await response.json();
+
     if (!rooms['207']) {
-      container.innerHTML = '<p class="error-message">Room 207 was not found.</p>';
+      container.innerHTML =
+        '<p class="error-message">Room 207 was not found.</p>';
       return;
     }
 
     const card = document.createElement('div');
+
     card.className = 'room-card';
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
+
     card.innerHTML = `
       <div class="room-top">
         <div class="room-icon">+</div>
@@ -369,24 +896,33 @@ async function loadRooms() {
       </div>
       <h3>Room 207</h3>
       <p>ICU Patient Monitoring</p>
-      <div class="room-bottom">View patient dashboard →</div>
+      <div class="room-bottom">
+        View patient dashboard →
+      </div>
     `;
 
     card.addEventListener('click', () => openRoom('207'));
+
     card.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') openRoom('207');
+      if (event.key === 'Enter' || event.key === ' ') {
+        openRoom('207');
+      }
     });
 
     container.replaceChildren(card);
+
   } catch (error) {
-    container.innerHTML = '<p class="error-message">Unable to load Room 207.</p>';
+    container.innerHTML =
+      '<p class="error-message">Unable to load Room 207.</p>';
   }
 }
 
+// OPEN ROOM
 function openRoom(id) {
   if (id !== '207') return;
 
   currentRoom = id;
+
   $('roomsPage').classList.add('hidden');
   $('patientPage').classList.remove('hidden');
 
@@ -394,10 +930,10 @@ function openRoom(id) {
   startLiveUpdates();
 }
 
+// START LIVE UPDATES
 function startLiveUpdates() {
   stopLiveUpdates();
 
-  // Preferred method: server pushes data when readings change.
   eventSource = new EventSource('/events');
 
   eventSource.onopen = () => setConnection(true);
@@ -405,8 +941,13 @@ function startLiveUpdates() {
   eventSource.onmessage = event => {
     try {
       const data = JSON.parse(event.data);
-      if (currentRoom === '207') renderPatientData(data);
+
+      if (currentRoom === '207') {
+        renderPatientData(data);
+      }
+
       setConnection(true);
+
     } catch (error) {
       console.error('Invalid live update:', error);
     }
@@ -415,7 +956,6 @@ function startLiveUpdates() {
   eventSource.onerror = () => {
     setConnection(false);
 
-    // Fall back to 500 ms polling if SSE disconnects.
     if (!fallbackTimer) {
       fallbackTimer = setInterval(updatePatientData, 500);
       updatePatientData();
@@ -423,6 +963,7 @@ function startLiveUpdates() {
   };
 }
 
+// STOP LIVE UPDATES
 function stopLiveUpdates() {
   if (eventSource) {
     eventSource.close();
@@ -437,31 +978,49 @@ function stopLiveUpdates() {
   requestInProgress = false;
 }
 
+// GET PATIENT DATA
 async function updatePatientData() {
   if (currentRoom !== '207' || requestInProgress) return;
 
   requestInProgress = true;
 
   try {
-    const response = await fetch('/room/207', { cache: 'no-store' });
-    if (!response.ok) throw new Error('Could not get readings');
+    const response = await fetch('/room/207', {
+      cache: 'no-store'
+    });
+
+    if (!response.ok) {
+      throw new Error('Could not get readings');
+    }
 
     const data = await response.json();
+
     if (currentRoom !== '207') return;
 
     renderPatientData(data);
     setConnection(true);
+
   } catch (error) {
     setConnection(false);
-    $('dataMessage').textContent = 'Connection problem. Retrying automatically.';
+
+    $('dataMessage').textContent =
+      'Connection problem. Retrying automatically.';
+
   } finally {
     requestInProgress = false;
   }
 }
 
+// RENDER PATIENT DATA
 function renderPatientData(data) {
+
+  // SIM800L DATA
+  renderSimStatus(data.simStatus || data.sim || {});
+
   $('patientName').textContent =
-    data.name && data.name !== '-' ? data.name : 'Patient in Room 207';
+    data.name && data.name !== '-'
+      ? data.name
+      : 'Patient in Room 207';
 
   setMetric('heartRate', data.hr);
   setMetric('spo2', data.spo2);
@@ -469,82 +1028,275 @@ function renderPatientData(data) {
   setMetric('waterLevel', data.water);
 
   $('ecgStatus').textContent = formatValue(
-    data.ecgStatus ?? data.ecg_status ?? data.rhythm ?? data.ecg
+    data.ecgStatus ??
+    data.ecg_status ??
+    data.rhythm ??
+    data.ecg
   );
 
   $('motionStatus').textContent = formatMotion(
-    data.motion ?? data.motionStatus ?? data.motion_status
+    data.motion ??
+    data.motionStatus ??
+    data.motion_status
   );
 
   const status = String(data.status ?? 'Awaiting data');
+
   $('patientStatusText').textContent = status;
 
   const statusElement = $('patientStatus');
-  statusElement.classList.remove('normal', 'warning', 'critical');
+
+  statusElement.classList.remove(
+    'normal',
+    'warning',
+    'critical'
+  );
 
   const normalized = status.toLowerCase();
 
-  if (normalized.includes('critical') || normalized.includes('emergency')) {
+  if (
+    normalized.includes('critical') ||
+    normalized.includes('emergency')
+  ) {
     statusElement.classList.add('critical');
-  } else if (normalized.includes('warning') || normalized.includes('abnormal')) {
+
+  } else if (
+    normalized.includes('warning') ||
+    normalized.includes('abnormal')
+  ) {
     statusElement.classList.add('warning');
-  } else if (normalized === 'normal' || normalized === 'stable') {
+
+  } else if (
+    normalized === 'normal' ||
+    normalized === 'stable'
+  ) {
     statusElement.classList.add('normal');
   }
 
-  $('lastUpdated').textContent = new Date().toLocaleTimeString();
-  $('dataMessage').textContent = 'Live connection active; updates appear when the server receives new readings.';
+  $('lastUpdated').textContent =
+    new Date().toLocaleTimeString();
+
+  $('dataMessage').textContent =
+    'Live connection active; updates appear when the server receives new readings.';
 }
 
+// SET VITAL METRICS
 function setMetric(id, value, decimal = false) {
   const element = $(id);
 
-  if (value === null || value === undefined || value === '' ||
-      !Number.isFinite(Number(value)) || Number(value) === 0) {
+  if (
+    value === null ||
+    value === undefined ||
+    value === '' ||
+    !Number.isFinite(Number(value)) ||
+    Number(value) === 0
+  ) {
     element.textContent = '—';
     return;
   }
 
-  element.textContent = decimal ? Number(value).toFixed(1) : String(value);
+  element.textContent = decimal
+    ? Number(value).toFixed(1)
+    : String(value);
 }
 
+// ECG VALUE
 function formatValue(value) {
-  if (value === null || value === undefined || value === '' || value === 0) {
+  if (
+    value === null ||
+    value === undefined ||
+    value === '' ||
+    value === 0
+  ) {
     return 'Awaiting data';
   }
 
   if (typeof value === 'object') {
-    return value.classification ?? value.status ?? value.rhythm ?? 'Awaiting data';
+    return value.classification ??
+      value.status ??
+      value.rhythm ??
+      'Awaiting data';
   }
 
   return String(value);
 }
 
+// MOTION VALUE
 function formatMotion(value) {
-  if (value === null || value === undefined || value === '') {
+  if (
+    value === null ||
+    value === undefined ||
+    value === ''
+  ) {
     return 'Awaiting data';
   }
 
-  if (typeof value === 'boolean') return value ? 'Motion detected' : 'No motion';
-  if (typeof value === 'number') return value === 0 ? 'No motion' : 'Motion detected';
+  if (typeof value === 'boolean') {
+    return value ? 'Motion detected' : 'No motion';
+  }
+
+  if (typeof value === 'number') {
+    return value === 0 ? 'No motion' : 'Motion detected';
+  }
 
   const text = String(value).trim().toLowerCase();
 
-  if (['true', 'yes', '1', 'detected', 'moving', 'motion detected'].includes(text)) {
+  if (
+    ['true', 'yes', '1', 'detected', 'moving',
+     'motion detected'].includes(text)
+  ) {
     return 'Motion detected';
   }
 
-  if (['false', 'no', '0', 'none', 'still', 'no motion'].includes(text)) {
+  if (
+    ['false', 'no', '0', 'none', 'still',
+     'no motion'].includes(text)
+  ) {
     return 'No motion';
   }
 
   return String(value);
 }
 
+// SIM STATUS COLORS
+function setSimState(id, value, kind = 'general') {
+  const element = $(id);
+
+  const text =
+    value === null ||
+    value === undefined ||
+    value === ''
+      ? 'Unknown'
+      : String(value);
+
+  element.textContent = text;
+
+  element.classList.remove('good', 'bad', 'warn');
+
+  const normalized = text.toLowerCase();
+
+  if (
+    kind === 'module' ||
+    kind === 'sim' ||
+    kind === 'network'
+  ) {
+    if (
+      normalized.includes('connected') ||
+      normalized.includes('ready') ||
+      normalized.includes('detected') ||
+      normalized.includes('registered') ||
+      normalized === 'online' ||
+      normalized === 'ok'
+    ) {
+      element.classList.add('good');
+
+    } else if (
+      normalized.includes('not ') ||
+      normalized.includes('disconnected') ||
+      normalized.includes('absent') ||
+      normalized.includes('failed') ||
+      normalized.includes('denied') ||
+      normalized.includes('error') ||
+      normalized.includes('offline')
+    ) {
+      element.classList.add('bad');
+
+    } else {
+      element.classList.add('warn');
+    }
+
+  } else if (kind === 'sms') {
+
+    if (
+      normalized.includes('sent') ||
+      normalized.includes('success') ||
+      normalized.includes('delivered')
+    ) {
+      element.classList.add('good');
+
+    } else if (
+      normalized.includes('failed') ||
+      normalized.includes('error')
+    ) {
+      element.classList.add('bad');
+
+    } else {
+      element.classList.add('warn');
+    }
+  }
+}
+
+// RENDER SIM800L STATUS
+function renderSimStatus(sim) {
+  const data = sim || {};
+
+  setSimState(
+    'simModuleStatus',
+    data.moduleStatus ?? data.module ?? 'Unknown',
+    'module'
+  );
+
+  setSimState(
+    'simCardStatus',
+    data.simStatus ?? data.sim ?? 'Unknown',
+    'sim'
+  );
+
+  setSimState(
+    'simNetworkStatus',
+    data.networkStatus ?? data.network ?? 'Unknown',
+    'network'
+  );
+
+  const signal =
+    data.signalStrength ??
+    data.signal ??
+    null;
+
+  if (
+    signal === null ||
+    signal === undefined ||
+    signal === ''
+  ) {
+    $('simSignalStrength').textContent = '—';
+
+  } else {
+    const numericSignal = Number(signal);
+
+    $('simSignalStrength').textContent =
+      Number.isFinite(numericSignal)
+        ? (
+            numericSignal === 99
+              ? 'Unknown (99)'
+              : `${numericSignal} / 31`
+          )
+        : String(signal);
+  }
+
+  setSimState(
+    'simSmsStatus',
+    data.smsStatus ?? data.sms ?? 'Unknown',
+    'sms'
+  );
+
+  const updated = data.updatedAt || data.timestamp;
+
+  $('simLastUpdated').textContent = updated
+    ? new Date(updated).toLocaleTimeString()
+    : 'Waiting';
+}
+
+// SERVER CONNECTION
 function setConnection(online) {
-  $('connectionDot').classList.toggle('offline', !online);
-  $('connectionText').textContent = online ? 'Connected' : 'Reconnecting...';
+  $('connectionDot').classList.toggle(
+    'offline',
+    !online
+  );
+
+  $('connectionText').textContent =
+    online ? 'Connected' : 'Reconnecting...';
 }
 </script>
+
 </body>
 </html>
