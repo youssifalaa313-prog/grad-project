@@ -34,13 +34,9 @@ const rooms = {
     motion: 'Awaiting data',
     status: 'No Data',
 
-    // SIM800L STATUS
+    // SMS STATUS ONLY
     simStatus: {
-      moduleStatus: 'Unknown',
-      simStatus: 'Unknown',
-      networkStatus: 'Unknown',
-      signalStrength: null,
-      smsStatus: 'Unknown',
+      smsStatus: 'Waiting',
       updatedAt: null
     }
   }
@@ -50,7 +46,8 @@ const rooms = {
 const dashboardClients = new Set();
 
 function broadcastRoom207() {
-  const message = `data: ${JSON.stringify(rooms['207'])}\n\n`;
+  const message =
+    `data: ${JSON.stringify(rooms['207'])}\n\n`;
 
   for (const client of dashboardClients) {
     try {
@@ -87,13 +84,13 @@ app.post('/login', (req, res) => {
   return res.status(401).json({ success: false });
 });
 
-// -------- ROOMS --------
+// -------- GET ALL ROOMS --------
 app.get('/rooms', (req, res) => {
   res.set('Cache-Control', 'no-store');
   res.json(rooms);
 });
 
-// -------- GET ROOM --------
+// -------- GET ROOM 207 --------
 app.get('/room/:id', (req, res) => {
   if (req.params.id !== '207') {
     return res.status(404).json({
@@ -116,7 +113,10 @@ app.get('/events', (req, res) => {
 
   res.flushHeaders?.();
 
-  res.write(`data: ${JSON.stringify(rooms['207'])}\n\n`);
+  // Send current room data immediately
+  res.write(
+    `data: ${JSON.stringify(rooms['207'])}\n\n`
+  );
 
   dashboardClients.add(res);
 
@@ -156,26 +156,37 @@ app.post('/room/207/motion', (req, res) => {
   });
 });
 
-// -------- SIM800L STATUS UPDATE --------
+// -------- SIM800L SMS STATUS UPDATE --------
 app.post('/room/207/sim', (req, res) => {
-  const d = req.body || {};
+  const { smsStatus } = req.body || {};
+
+  const allowedStatuses = [
+    'Sent',
+    'Failed',
+    'Waiting'
+  ];
+
+  if (!allowedStatuses.includes(smsStatus)) {
+    return res.status(400).json({
+      success: false,
+      message: 'SMS status must be Sent, Failed or Waiting'
+    });
+  }
 
   rooms['207'].simStatus = {
-    moduleStatus: d.moduleStatus ?? 'Unknown',
-    simStatus: d.simStatus ?? 'Unknown',
-    networkStatus: d.networkStatus ?? 'Unknown',
-    signalStrength: d.signalStrength ?? null,
-    smsStatus: d.smsStatus ?? 'Unknown',
+    smsStatus,
     updatedAt: new Date().toISOString()
   };
 
-  console.log('[Room 207] SIM800L status updated');
+  console.log(
+    `[Room 207] SMS Status: ${smsStatus}`
+  );
 
   broadcastRoom207();
 
   res.status(200).json({
     success: true,
-    message: 'SIM status updated'
+    smsStatus
   });
 });
 
@@ -243,7 +254,8 @@ const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(`ICU server running on port ${PORT}`);
-  console.log('Room 207 only; SSE enabled at /events');
+  console.log('Room 207 only');
+  console.log('SSE enabled at /events');
   console.log('Google Sheets integration disabled');
-  console.log('SIM800L status endpoint enabled');
+  console.log('SIM800L SMS status enabled');
 });
