@@ -32,11 +32,21 @@ const rooms = {
     water: null,
     ecgStatus: 'Awaiting data',
     motion: 'Awaiting data',
-    status: 'No Data'
+    status: 'No Data',
+
+    // SIM800L STATUS
+    simStatus: {
+      moduleStatus: 'Unknown',
+      simStatus: 'Unknown',
+      networkStatus: 'Unknown',
+      signalStrength: null,
+      smsStatus: 'Unknown',
+      updatedAt: null
+    }
   }
 };
 
-// -------- LIVE DASHBOARD CLIENTS (SSE) --------
+// -------- LIVE DASHBOARD CLIENTS --------
 const dashboardClients = new Set();
 
 function broadcastRoom207() {
@@ -51,12 +61,12 @@ function broadcastRoom207() {
   }
 }
 
-// -------- HOME PAGE --------
+// -------- HOME --------
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-// -------- SERVER PING --------
+// -------- PING --------
 app.get('/ping', (req, res) => {
   res.status(200).send('OK');
 });
@@ -77,13 +87,13 @@ app.post('/login', (req, res) => {
   return res.status(401).json({ success: false });
 });
 
-// -------- GET ALL ROOMS --------
+// -------- ROOMS --------
 app.get('/rooms', (req, res) => {
   res.set('Cache-Control', 'no-store');
   res.json(rooms);
 });
 
-// -------- GET ROOM 207 --------
+// -------- GET ROOM --------
 app.get('/room/:id', (req, res) => {
   if (req.params.id !== '207') {
     return res.status(404).json({
@@ -106,12 +116,10 @@ app.get('/events', (req, res) => {
 
   res.flushHeaders?.();
 
-  // Send current data immediately
   res.write(`data: ${JSON.stringify(rooms['207'])}\n\n`);
 
   dashboardClients.add(res);
 
-  // Keep connection alive
   const heartbeat = setInterval(() => {
     res.write(': keep-alive\n\n');
   }, 15000);
@@ -145,6 +153,29 @@ app.post('/room/207/motion', (req, res) => {
     success: true,
     room: '207',
     motion
+  });
+});
+
+// -------- SIM800L STATUS UPDATE --------
+app.post('/room/207/sim', (req, res) => {
+  const d = req.body || {};
+
+  rooms['207'].simStatus = {
+    moduleStatus: d.moduleStatus ?? 'Unknown',
+    simStatus: d.simStatus ?? 'Unknown',
+    networkStatus: d.networkStatus ?? 'Unknown',
+    signalStrength: d.signalStrength ?? null,
+    smsStatus: d.smsStatus ?? 'Unknown',
+    updatedAt: new Date().toISOString()
+  };
+
+  console.log('[Room 207] SIM800L status updated');
+
+  broadcastRoom207();
+
+  res.status(200).json({
+    success: true,
+    message: 'SIM status updated'
   });
 });
 
@@ -184,10 +215,8 @@ app.post('/room/:id', (req, res) => {
     status: d.status ?? old.status
   };
 
-  // Update room data
   Object.assign(old, newData);
 
-  // Update connected dashboards immediately
   broadcastRoom207();
 
   console.log('[Room 207] Patient data updated');
@@ -216,4 +245,5 @@ app.listen(PORT, () => {
   console.log(`ICU server running on port ${PORT}`);
   console.log('Room 207 only; SSE enabled at /events');
   console.log('Google Sheets integration disabled');
+  console.log('SIM800L status endpoint enabled');
 });
