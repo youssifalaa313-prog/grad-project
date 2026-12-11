@@ -69,7 +69,11 @@ button { cursor:pointer; }
 }
 
 h1 { letter-spacing:-.7px; }
-.login-card h1 { margin:0 0 8px;font-size:28px; }
+
+.login-card h1 {
+  margin:0 0 8px;
+  font-size:28px;
+}
 
 .subtitle {
   color:var(--muted);
@@ -340,9 +344,20 @@ h1 { letter-spacing:-.7px; }
   font-weight:bold;
 }
 
-.patient-status.normal { background:#eaf7ef;color:var(--green); }
-.patient-status.warning { background:#fff4e5;color:#a65f00; }
-.patient-status.critical { background:#fff0f1;color:var(--red); }
+.patient-status.normal {
+  background:#eaf7ef;
+  color:var(--green);
+}
+
+.patient-status.warning {
+  background:#fff4e5;
+  color:#a65f00;
+}
+
+.patient-status.critical {
+  background:#fff0f1;
+  color:var(--red);
+}
 
 .section-heading {
   display:flex;
@@ -352,7 +367,10 @@ h1 { letter-spacing:-.7px; }
   margin:30px 0 16px;
 }
 
-.section-heading h2 { margin:0;font-size:19px; }
+.section-heading h2 {
+  margin:0;
+  font-size:19px;
+}
 
 .section-heading span {
   color:var(--muted);
@@ -430,63 +448,58 @@ h1 { letter-spacing:-.7px; }
   letter-spacing:-.3px;
 }
 
-/* SIM800L STATUS DESIGN */
-.sim-grid {
+/* SMS STATUS */
+.sms-grid {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:16px;
 }
 
-.sim-card {
+.sms-card {
   min-width:0;
-  padding:18px;
+  padding:22px;
   border:1px solid var(--border);
   border-radius:15px;
   background:white;
 }
 
-.sim-card-label {
+.sms-label {
   color:var(--muted);
   font-size:12px;
-  margin-bottom:10px;
+  margin-bottom:12px;
 }
 
-.sim-card-value {
-  font-size:18px;
+.sms-value {
+  font-size:22px;
   font-weight:800;
   overflow-wrap:anywhere;
 }
 
-.sim-card-note {
-  margin-top:8px;
+.sms-note {
+  margin-top:10px;
   color:var(--muted);
   font-size:11px;
   line-height:1.5;
 }
 
-.sim-state {
+.sms-badge {
   display:inline-block;
-  padding:6px 9px;
+  padding:7px 12px;
   border-radius:20px;
-  background:#f0f1f3;
-  color:#626b78;
-  font-size:11px;
+  background:#fff4e5;
+  color:#a65f00;
+  font-size:12px;
   font-weight:bold;
 }
 
-.sim-state.good {
+.sms-badge.sent {
   background:#eaf7ef;
   color:var(--green);
 }
 
-.sim-state.bad {
+.sms-badge.failed {
   background:#fff0f1;
   color:var(--red);
-}
-
-.sim-state.warn {
-  background:#fff4e5;
-  color:#a65f00;
 }
 
 .last-updated {
@@ -512,10 +525,11 @@ h1 { letter-spacing:-.7px; }
 }
 
 @media(max-width:760px) {
-  .vitals-grid,.sim-grid {
+  .vitals-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
-  .metric-card { padding:16px; }
+
+  .metric-card,.sms-card { padding:16px; }
 }
 
 @media(max-width:520px) {
@@ -525,11 +539,26 @@ h1 { letter-spacing:-.7px; }
   .header-brand p,.connection-label { font-size:11px; }
   .connection-label { display:none; }
   .main-content { padding-top:26px; }
-  .metric-card,.sim-card { padding:13px; }
-  .metric-top { gap:8px;align-items:flex-start; }
-  .metric-icon { width:33px;height:33px;font-size:17px; }
+
+  .metric-card,.sms-card { padding:13px; }
+
+  .metric-top {
+    gap:8px;
+    align-items:flex-start;
+  }
+
+  .metric-icon {
+    width:33px;
+    height:33px;
+    font-size:17px;
+  }
+
   .metric-label { font-size:11px; }
   .metric-value { font-size:24px; }
+
+  .sms-grid {
+    grid-template-columns:1fr;
+  }
 }
 </style>
 </head>
@@ -539,14 +568,18 @@ h1 { letter-spacing:-.7px; }
 <!-- LOGIN PAGE -->
 <section id="loginPage" class="login-page">
   <div class="login-card">
+
     <div class="brand-mark">+</div>
+
     <h1>Welcome back</h1>
+
     <p class="subtitle">
       ICU Patient Monitoring Center<br>
       Sign in to access patient monitoring.
     </p>
 
     <form id="loginForm">
+
       <div class="field">
         <label for="username">Username</label>
         <input id="username" autocomplete="username" required>
@@ -554,22 +587,27 @@ h1 { letter-spacing:-.7px; }
 
       <div class="field">
         <label for="password">Password</label>
+
         <div class="password-wrap">
           <input id="password" type="password"
                  autocomplete="current-password" required>
-          <button class="show-password" id="togglePassword"
+
+          <button class="show-password"
+                  id="togglePassword"
                   type="button">Show</button>
         </div>
       </div>
 
-      <button class="primary-button" id="loginButton" type="submit">
-        Sign In
-      </button>
+      <button class="primary-button"
+              id="loginButton"
+              type="submit">Sign In</button>
 
       <p id="loginMessage" class="message" role="status"></p>
+
     </form>
 
     <div class="login-footer">Authorized personnel only</div>
+
   </div>
 </section>
 
@@ -577,8 +615,10 @@ h1 { letter-spacing:-.7px; }
 <div id="appPage" class="hidden">
 
   <header class="app-header">
+
     <div class="header-brand">
       <div class="header-icon">+</div>
+
       <div>
         <h2>ICU Monitoring Center</h2>
         <p>Patient Monitoring System</p>
@@ -586,18 +626,26 @@ h1 { letter-spacing:-.7px; }
     </div>
 
     <div class="header-actions">
+
       <div class="connection-label">
-        <span id="connectionDot" class="connection-dot offline"></span>
+        <span id="connectionDot"
+              class="connection-dot offline"></span>
+
         <span id="connectionText">Disconnected</span>
       </div>
-      <button class="secondary-button" id="logoutButton">Log out</button>
+
+      <button class="secondary-button"
+              id="logoutButton">Log out</button>
+
     </div>
+
   </header>
 
   <main class="main-content">
 
     <!-- ROOMS PAGE -->
     <section id="roomsPage">
+
       <div class="page-heading">
         <div class="eyebrow">Monitoring overview</div>
         <h1>Patient Rooms</h1>
@@ -607,6 +655,7 @@ h1 { letter-spacing:-.7px; }
       <div id="roomsContainer" class="room-grid">
         Loading Room 207...
       </div>
+
     </section>
 
     <!-- PATIENT PAGE -->
@@ -617,9 +666,12 @@ h1 { letter-spacing:-.7px; }
       </button>
 
       <div class="patient-banner">
+
         <div>
           <div class="eyebrow">Patient overview</div>
+
           <h1>Room 207</h1>
+
           <p id="patientName">Patient monitoring dashboard</p>
 
           <div id="patientStatus" class="patient-status">
@@ -629,6 +681,7 @@ h1 { letter-spacing:-.7px; }
         </div>
 
         <div class="patient-symbol">+</div>
+
       </div>
 
       <!-- PATIENT VITALS -->
@@ -644,10 +697,12 @@ h1 { letter-spacing:-.7px; }
             <div class="metric-icon">♥</div>
             <div class="metric-label">Heart Rate</div>
           </div>
+
           <div class="metric-value-row">
             <span id="heartRate" class="metric-value">—</span>
             <span class="metric-unit">BPM</span>
           </div>
+
           <div class="metric-note">Beats per minute</div>
         </article>
 
@@ -656,10 +711,12 @@ h1 { letter-spacing:-.7px; }
             <div class="metric-icon">◉</div>
             <div class="metric-label">Blood Oxygen</div>
           </div>
+
           <div class="metric-value-row">
             <span id="spo2" class="metric-value">—</span>
             <span class="metric-unit">%</span>
           </div>
+
           <div class="metric-note">SpO₂ oxygen saturation</div>
         </article>
 
@@ -668,10 +725,12 @@ h1 { letter-spacing:-.7px; }
             <div class="metric-icon">♨</div>
             <div class="metric-label">Body Temperature</div>
           </div>
+
           <div class="metric-value-row">
             <span id="bodyTemp" class="metric-value">—</span>
             <span class="metric-unit">°C</span>
           </div>
+
           <div class="metric-note">Measured body temperature</div>
         </article>
 
@@ -680,9 +739,13 @@ h1 { letter-spacing:-.7px; }
             <div class="metric-icon">⌁</div>
             <div class="metric-label">ECG Status</div>
           </div>
+
           <div class="metric-value-row">
-            <span id="ecgStatus" class="metric-value">Awaiting data</span>
+            <span id="ecgStatus" class="metric-value">
+              Awaiting data
+            </span>
           </div>
+
           <div class="metric-note">
             Rhythm classification from the data source
           </div>
@@ -693,9 +756,13 @@ h1 { letter-spacing:-.7px; }
             <div class="metric-icon">↔</div>
             <div class="metric-label">Motion</div>
           </div>
+
           <div class="metric-value-row">
-            <span id="motionStatus" class="metric-value">Awaiting data</span>
+            <span id="motionStatus" class="metric-value">
+              Awaiting data
+            </span>
           </div>
+
           <div class="metric-note">Camera movement detection</div>
         </article>
 
@@ -704,74 +771,71 @@ h1 { letter-spacing:-.7px; }
             <div class="metric-icon">♧</div>
             <div class="metric-label">Water Level</div>
           </div>
+
           <div class="metric-value-row">
             <span id="waterLevel" class="metric-value">—</span>
             <span class="metric-unit">%</span>
           </div>
+
           <div class="metric-note">Water sensor reading</div>
         </article>
 
       </div>
 
-      <!-- SIM800L STATUS -->
+      <!-- SMS NOTIFICATION -->
       <div class="section-heading">
-        <h2>GSM / SIM800L Status</h2>
-        <span>Live communication status</span>
+        <h2>SMS Notification</h2>
+        <span>SIM800L</span>
       </div>
 
-      <div class="sim-grid">
+      <div class="sms-grid">
 
-        <article class="sim-card">
-          <div class="sim-card-label">SIM800L Module</div>
-          <div id="simModuleStatus" class="sim-state">Unknown</div>
-          <div class="sim-card-note">
-            Module response to AT commands
+        <article class="sms-card">
+
+          <div class="sms-label">SMS Sending Status</div>
+
+          <div>
+            <span id="simSmsStatus" class="sms-badge">
+              Waiting
+            </span>
           </div>
-        </article>
 
-        <article class="sim-card">
-          <div class="sim-card-label">SIM Card</div>
-          <div id="simCardStatus" class="sim-state">Unknown</div>
-          <div class="sim-card-note">SIM presence / readiness</div>
-        </article>
-
-        <article class="sim-card">
-          <div class="sim-card-label">Network Registration</div>
-          <div id="simNetworkStatus" class="sim-state">Unknown</div>
-          <div class="sim-card-note">GSM network registration</div>
-        </article>
-
-        <article class="sim-card">
-          <div class="sim-card-label">Signal Strength</div>
-          <div id="simSignalStrength" class="sim-card-value">—</div>
-          <div class="sim-card-note">SIM800L CSQ value (0–31)</div>
-        </article>
-
-        <article class="sim-card">
-          <div class="sim-card-label">SMS Status</div>
-          <div id="simSmsStatus" class="sim-state">Unknown</div>
-          <div class="sim-card-note">
-            Latest SMS sending result reported by ESP32
+          <div class="sms-note">
+            Latest SMS sending result
           </div>
+
         </article>
 
-        <article class="sim-card">
-          <div class="sim-card-label">SIM Status Update</div>
-          <div id="simLastUpdated" class="sim-card-value">Waiting</div>
-          <div class="sim-card-note">Time of latest SIM status report</div>
+        <article class="sms-card">
+
+          <div class="sms-label">Last SMS Attempt</div>
+
+          <div id="simLastUpdated" class="sms-value">
+            Waiting
+          </div>
+
+          <div class="sms-note">
+            Time of latest SMS attempt
+          </div>
+
         </article>
 
       </div>
 
       <!-- LAST UPDATE -->
       <div class="last-updated">
+
         <strong>Last update:</strong>
         <span id="lastUpdated">Waiting for data...</span>
+
         <br>
+
         <span id="dataMessage">Waiting for the server.</span>
+
       </div>
 
     </section>
+
   </main>
 
   <footer class="app-footer">
@@ -781,6 +845,7 @@ h1 { letter-spacing:-.7px; }
 </div>
 
 <script>
+
 const $ = id => document.getElementById(id);
 
 let currentRoom = null;
@@ -788,15 +853,21 @@ let eventSource = null;
 let fallbackTimer = null;
 let requestInProgress = false;
 
-// PASSWORD VISIBILITY
+// -------- PASSWORD VISIBILITY --------
 $('togglePassword').addEventListener('click', () => {
+
   const show = $('password').type === 'password';
+
   $('password').type = show ? 'text' : 'password';
-  $('togglePassword').textContent = show ? 'Hide' : 'Show';
+
+  $('togglePassword').textContent =
+    show ? 'Hide' : 'Show';
+
 });
 
-// LOGIN
+// -------- LOGIN --------
 $('loginForm').addEventListener('submit', async event => {
+
   event.preventDefault();
 
   $('loginButton').disabled = true;
@@ -804,9 +875,14 @@ $('loginForm').addEventListener('submit', async event => {
   $('loginMessage').textContent = '';
 
   try {
+
     const response = await fetch('/login', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+
+      headers: {
+        'Content-Type': 'application/json'
+      },
+
       body: JSON.stringify({
         username: $('username').value.trim(),
         password: $('password').value
@@ -816,10 +892,13 @@ $('loginForm').addEventListener('submit', async event => {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
+
       $('loginMessage').textContent =
         'Incorrect username or password.';
+
       $('loginMessage').className =
         'message error-message';
+
       return;
     }
 
@@ -831,42 +910,57 @@ $('loginForm').addEventListener('submit', async event => {
     await loadRooms();
 
   } catch (error) {
+
     $('loginMessage').textContent =
       'Unable to connect to the server.';
+
     $('loginMessage').className =
       'message error-message';
 
   } finally {
+
     $('loginButton').disabled = false;
     $('loginButton').textContent = 'Sign In';
+
   }
+
 });
 
-// LOGOUT
+// -------- LOGOUT --------
 $('logoutButton').addEventListener('click', () => {
+
   stopLiveUpdates();
+
   currentRoom = null;
 
   $('appPage').classList.add('hidden');
   $('loginPage').classList.remove('hidden');
+
   $('loginMessage').textContent = '';
+
 });
 
-// BACK BUTTON
+// -------- BACK BUTTON --------
 $('backButton').addEventListener('click', () => {
+
   stopLiveUpdates();
+
   currentRoom = null;
 
   $('patientPage').classList.add('hidden');
   $('roomsPage').classList.remove('hidden');
+
 });
 
-// LOAD ROOMS
+// -------- LOAD ROOMS --------
 async function loadRooms() {
+
   const container = $('roomsContainer');
+
   container.textContent = 'Loading Room 207...';
 
   try {
+
     const response = await fetch('/rooms', {
       cache: 'no-store'
     });
@@ -878,8 +972,10 @@ async function loadRooms() {
     const rooms = await response.json();
 
     if (!rooms['207']) {
+
       container.innerHTML =
         '<p class="error-message">Room 207 was not found.</p>';
+
       return;
     }
 
@@ -887,6 +983,7 @@ async function loadRooms() {
 
     card.className = 'room-card';
     card.tabIndex = 0;
+
     card.setAttribute('role', 'button');
 
     card.innerHTML = `
@@ -894,31 +991,45 @@ async function loadRooms() {
         <div class="room-icon">+</div>
         <span class="room-tag">Room available</span>
       </div>
+
       <h3>Room 207</h3>
+
       <p>ICU Patient Monitoring</p>
+
       <div class="room-bottom">
         View patient dashboard →
       </div>
     `;
 
-    card.addEventListener('click', () => openRoom('207'));
+    card.addEventListener('click', () => {
+      openRoom('207');
+    });
 
     card.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
+
+      if (
+        event.key === 'Enter' ||
+        event.key === ' '
+      ) {
         openRoom('207');
       }
+
     });
 
     container.replaceChildren(card);
 
   } catch (error) {
+
     container.innerHTML =
       '<p class="error-message">Unable to load Room 207.</p>';
+
   }
+
 }
 
-// OPEN ROOM
+// -------- OPEN ROOM --------
 function openRoom(id) {
+
   if (id !== '207') return;
 
   currentRoom = id;
@@ -927,19 +1038,26 @@ function openRoom(id) {
   $('patientPage').classList.remove('hidden');
 
   updatePatientData();
+
   startLiveUpdates();
+
 }
 
-// START LIVE UPDATES
+// -------- START LIVE UPDATES --------
 function startLiveUpdates() {
+
   stopLiveUpdates();
 
   eventSource = new EventSource('/events');
 
-  eventSource.onopen = () => setConnection(true);
+  eventSource.onopen = () => {
+    setConnection(true);
+  };
 
   eventSource.onmessage = event => {
+
     try {
+
       const data = JSON.parse(event.data);
 
       if (currentRoom === '207') {
@@ -949,42 +1067,67 @@ function startLiveUpdates() {
       setConnection(true);
 
     } catch (error) {
+
       console.error('Invalid live update:', error);
+
     }
+
   };
 
   eventSource.onerror = () => {
+
     setConnection(false);
 
     if (!fallbackTimer) {
-      fallbackTimer = setInterval(updatePatientData, 500);
+
+      fallbackTimer = setInterval(
+        updatePatientData,
+        500
+      );
+
       updatePatientData();
+
     }
+
   };
+
 }
 
-// STOP LIVE UPDATES
+// -------- STOP LIVE UPDATES --------
 function stopLiveUpdates() {
+
   if (eventSource) {
+
     eventSource.close();
     eventSource = null;
+
   }
 
   if (fallbackTimer) {
+
     clearInterval(fallbackTimer);
     fallbackTimer = null;
+
   }
 
   requestInProgress = false;
+
 }
 
-// GET PATIENT DATA
+// -------- GET PATIENT DATA --------
 async function updatePatientData() {
-  if (currentRoom !== '207' || requestInProgress) return;
+
+  if (
+    currentRoom !== '207' ||
+    requestInProgress
+  ) {
+    return;
+  }
 
   requestInProgress = true;
 
   try {
+
     const response = await fetch('/room/207', {
       cache: 'no-store'
     });
@@ -998,24 +1141,29 @@ async function updatePatientData() {
     if (currentRoom !== '207') return;
 
     renderPatientData(data);
+
     setConnection(true);
 
   } catch (error) {
+
     setConnection(false);
 
     $('dataMessage').textContent =
       'Connection problem. Retrying automatically.';
 
   } finally {
+
     requestInProgress = false;
+
   }
+
 }
 
-// RENDER PATIENT DATA
+// -------- RENDER PATIENT DATA --------
 function renderPatientData(data) {
 
-  // SIM800L DATA
-  renderSimStatus(data.simStatus || data.sim || {});
+  // SMS STATUS
+  renderSimStatus(data.simStatus || {});
 
   $('patientName').textContent =
     data.name && data.name !== '-'
@@ -1023,8 +1171,11 @@ function renderPatientData(data) {
       : 'Patient in Room 207';
 
   setMetric('heartRate', data.hr);
+
   setMetric('spo2', data.spo2);
+
   setMetric('bodyTemp', data.bodyTemp, true);
+
   setMetric('waterLevel', data.water);
 
   $('ecgStatus').textContent = formatValue(
@@ -1040,7 +1191,9 @@ function renderPatientData(data) {
     data.motion_status
   );
 
-  const status = String(data.status ?? 'Awaiting data');
+  const status = String(
+    data.status ?? 'Awaiting data'
+  );
 
   $('patientStatusText').textContent = status;
 
@@ -1058,19 +1211,23 @@ function renderPatientData(data) {
     normalized.includes('critical') ||
     normalized.includes('emergency')
   ) {
+
     statusElement.classList.add('critical');
 
   } else if (
     normalized.includes('warning') ||
     normalized.includes('abnormal')
   ) {
+
     statusElement.classList.add('warning');
 
   } else if (
     normalized === 'normal' ||
     normalized === 'stable'
   ) {
+
     statusElement.classList.add('normal');
+
   }
 
   $('lastUpdated').textContent =
@@ -1078,10 +1235,55 @@ function renderPatientData(data) {
 
   $('dataMessage').textContent =
     'Live connection active; updates appear when the server receives new readings.';
+
 }
 
-// SET VITAL METRICS
+// -------- SMS STATUS DISPLAY --------
+function renderSimStatus(sim) {
+
+  const data = sim || {};
+
+  const status = data.smsStatus || 'Waiting';
+
+  const badge = $('simSmsStatus');
+
+  badge.textContent = status;
+
+  badge.classList.remove(
+    'sent',
+    'failed'
+  );
+
+  if (status === 'Sent') {
+
+    badge.classList.add('sent');
+
+  } else if (status === 'Failed') {
+
+    badge.classList.add('failed');
+
+  }
+
+  if (data.updatedAt) {
+
+    const date = new Date(data.updatedAt);
+
+    $('simLastUpdated').textContent =
+      Number.isNaN(date.getTime())
+        ? 'Unknown'
+        : date.toLocaleString();
+
+  } else {
+
+    $('simLastUpdated').textContent = 'Waiting';
+
+  }
+
+}
+
+// -------- VITAL METRICS --------
 function setMetric(id, value, decimal = false) {
+
   const element = $(id);
 
   if (
@@ -1091,17 +1293,22 @@ function setMetric(id, value, decimal = false) {
     !Number.isFinite(Number(value)) ||
     Number(value) === 0
   ) {
+
     element.textContent = '—';
+
     return;
+
   }
 
   element.textContent = decimal
     ? Number(value).toFixed(1)
     : String(value);
+
 }
 
-// ECG VALUE
+// -------- ECG VALUE --------
 function formatValue(value) {
+
   if (
     value === null ||
     value === undefined ||
@@ -1112,17 +1319,21 @@ function formatValue(value) {
   }
 
   if (typeof value === 'object') {
+
     return value.classification ??
       value.status ??
       value.rhythm ??
       'Awaiting data';
+
   }
 
   return String(value);
+
 }
 
-// MOTION VALUE
+// -------- MOTION VALUE --------
 function formatMotion(value) {
+
   if (
     value === null ||
     value === undefined ||
@@ -1132,162 +1343,62 @@ function formatMotion(value) {
   }
 
   if (typeof value === 'boolean') {
-    return value ? 'Motion detected' : 'No motion';
+
+    return value
+      ? 'Motion detected'
+      : 'No motion';
+
   }
 
   if (typeof value === 'number') {
-    return value === 0 ? 'No motion' : 'Motion detected';
+
+    return value === 0
+      ? 'No motion'
+      : 'Motion detected';
+
   }
 
-  const text = String(value).trim().toLowerCase();
+  const text = String(value)
+    .trim()
+    .toLowerCase();
 
   if (
-    ['true', 'yes', '1', 'detected', 'moving',
-     'motion detected'].includes(text)
+    [
+      'true',
+      'yes',
+      '1',
+      'detected',
+      'moving',
+      'motion detected'
+    ].includes(text)
   ) {
+
     return 'Motion detected';
+
   }
 
   if (
-    ['false', 'no', '0', 'none', 'still',
-     'no motion'].includes(text)
+    [
+      'false',
+      'no',
+      '0',
+      'none',
+      'still',
+      'no motion'
+    ].includes(text)
   ) {
+
     return 'No motion';
+
   }
 
   return String(value);
+
 }
 
-// SIM STATUS COLORS
-function setSimState(id, value, kind = 'general') {
-  const element = $(id);
-
-  const text =
-    value === null ||
-    value === undefined ||
-    value === ''
-      ? 'Unknown'
-      : String(value);
-
-  element.textContent = text;
-
-  element.classList.remove('good', 'bad', 'warn');
-
-  const normalized = text.toLowerCase();
-
-  if (
-    kind === 'module' ||
-    kind === 'sim' ||
-    kind === 'network'
-  ) {
-    if (
-      normalized.includes('connected') ||
-      normalized.includes('ready') ||
-      normalized.includes('detected') ||
-      normalized.includes('registered') ||
-      normalized === 'online' ||
-      normalized === 'ok'
-    ) {
-      element.classList.add('good');
-
-    } else if (
-      normalized.includes('not ') ||
-      normalized.includes('disconnected') ||
-      normalized.includes('absent') ||
-      normalized.includes('failed') ||
-      normalized.includes('denied') ||
-      normalized.includes('error') ||
-      normalized.includes('offline')
-    ) {
-      element.classList.add('bad');
-
-    } else {
-      element.classList.add('warn');
-    }
-
-  } else if (kind === 'sms') {
-
-    if (
-      normalized.includes('sent') ||
-      normalized.includes('success') ||
-      normalized.includes('delivered')
-    ) {
-      element.classList.add('good');
-
-    } else if (
-      normalized.includes('failed') ||
-      normalized.includes('error')
-    ) {
-      element.classList.add('bad');
-
-    } else {
-      element.classList.add('warn');
-    }
-  }
-}
-
-// RENDER SIM800L STATUS
-function renderSimStatus(sim) {
-  const data = sim || {};
-
-  setSimState(
-    'simModuleStatus',
-    data.moduleStatus ?? data.module ?? 'Unknown',
-    'module'
-  );
-
-  setSimState(
-    'simCardStatus',
-    data.simStatus ?? data.sim ?? 'Unknown',
-    'sim'
-  );
-
-  setSimState(
-    'simNetworkStatus',
-    data.networkStatus ?? data.network ?? 'Unknown',
-    'network'
-  );
-
-  const signal =
-    data.signalStrength ??
-    data.signal ??
-    null;
-
-  if (
-    signal === null ||
-    signal === undefined ||
-    signal === ''
-  ) {
-    $('simSignalStrength').textContent = '—';
-
-  } else {
-    const numericSignal = Number(signal);
-
-    $('simSignalStrength').textContent =
-      Number.isFinite(numericSignal)
-        ? (
-            numericSignal === 99
-              ? 'Unknown (99)'
-              : `${numericSignal} / 31`
-          )
-        : String(signal);
-  }
-
-  setSimState(
-    'simSmsStatus',
-    data.smsStatus ?? data.sms ?? 'Unknown',
-    'sms'
-  );
-
-  const updated = data.updatedAt || data.timestamp;
-
-  $('simLastUpdated').textContent = updated
-    ? new Date(updated).toLocaleTimeString()
-    : 'Waiting';
-}
-
-// SERVER CONNECTION
+// -------- SERVER CONNECTION --------
 function setConnection(online) {
+
   $('connectionDot').classList.toggle(
     'offline',
     !online
@@ -1295,7 +1406,9 @@ function setConnection(online) {
 
   $('connectionText').textContent =
     online ? 'Connected' : 'Reconnecting...';
+
 }
+
 </script>
 
 </body>
